@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mates Mía 3º">
+<title>Repaso Matemáticas 3º Primaria — Mía</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-soft: #eef2ff;
+    --accent: #0ea5e9;
+    --ok: #16a34a;
+    --ok-soft: #dcfce7;
+    --err: #dc2626;
+    --err-soft: #fee2e2;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 245px;
+    line-height: 1.45;
+  }
+
+  header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #fff;
+    padding: 16px 18px 20px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .streak-badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .topic-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 14px 4px;
+    scrollbar-width: none;
+  }
+  .topic-nav::-webkit-scrollbar { display: none; }
+
+  .topic-btn {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: all 0.15s ease;
+  }
+
+  .topic-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+
+  .topic-btn.exam-tab.active {
+    background: #be185d;
+    border-color: #be185d;
+    box-shadow: 0 4px 12px rgba(190, 24, 93, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 10px auto 0;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .tip-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #334155;
+    margin-bottom: 14px;
+  }
+
+  .num-input {
+    width: 76px;
+    height: 44px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .num-input.wide { width: 105px; }
+  .num-input.focused {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    background: var(--primary-soft);
+  }
+  .num-input.correct {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: #14532d;
+  }
+  .num-input.wrong {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #7f1d1d;
+  }
+
+  .tree-wrapper {
+    background: #fafbff;
+    border: 1.5px dashed #c7d2fe;
+    border-radius: 14px;
+    padding: 14px 10px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+
+  .tree-top-expr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.45rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .tree-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .branch-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .branch-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .branch-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .tree-final {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  button.action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, opacity 0.15s ease;
+  }
+  button.action-btn:active { transform: scale(0.97); }
+
+  .btn-check {
+    background: var(--primary);
+    color: #fff;
+    flex: 1 1 160px;
+  }
+  .btn-next {
+    background: #0f172a;
+    color: #fff;
+    flex: 1 1 140px;
+  }
+  .btn-help {
+    background: var(--warn-soft);
+    color: #92400e;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-soft); color: #14532d; border: 1px solid #86efac; }
+  .feedback.err { background: var(--err-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
+  .feedback.info { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #c7d2fe; }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .choice-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .choice-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .choice-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: #14532d;
+  }
+  .choice-btn.wrong {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #7f1d1d;
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .table-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+  .table-card h4 {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+  .table-card div { padding: 1.5px 0; font-weight: 600; }
+
+  .perim-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fafbff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+
+  .keypad {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #e2e8f0;
+    padding: 8px 10px 12px;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.16);
+    z-index: 50;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+  }
+
+  .keypad-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .key-btn {
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+    box-shadow: 0 2px 0 #94a3b8;
+    cursor: pointer;
+  }
+  .key-btn:active { transform: translateY(1px); background: #f1f5f9; }
+  .key-btn.del { background: #fee2e2; color: #991b1b; box-shadow: 0 2px 0 #fca5a5; }
+  .key-btn.next-f { background: #e0e7ff; color: #3730a3; box-shadow: 0 2px 0 #a5b4fc; font-size: 0.9rem; }
+  .key-btn.go { background: #16a34a; color: #fff; box-shadow: 0 2px 0 #15803d; font-size: 0.95rem; }
+
+  .exam-progress {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+
+  .score-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-align: center;
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>📘 Mates 3º Primaria — Mía</h1>
+      <div class="subtitle">Examen 11 de diciembre · Seño Laura</div>
+    </div>
+    <div class="streak-badge" id="streakBadge">⭐ Aciertos: 0</div>
+  </div>
+</header>
+
+<nav class="topic-nav" id="topicNav">
+  <button class="topic-btn active" data-topic="resta_arbol">🌳 Resta en árbol</button>
+  <button class="topic-btn" data-topic="suma_arbol">🌲 Suma en árbol</button>
+  <button class="topic-btn" data-topic="mult_elementos">✖️ Factores y producto</button>
+  <button class="topic-btn" data-topic="tablas">🔢 Tablas 2, 4, 5 y 10</button>
+  <button class="topic-btn" data-topic="conmutativa">🔄 Conmutativa</button>
+  <button class="topic-btn" data-topic="aproximacion">🎯 Aproximación</button>
+  <button class="topic-btn" data-topic="perimetro">📏 Perímetro regletas</button>
+  <button class="topic-btn" data-topic="problemas">🧩 Problemas</button>
+  <button class="topic-btn exam-tab" data-topic="simulacro">🏆 Simulacro Examen</button>
+</nav>
+
+<main id="appContainer"></main>
+
+<div class="keypad" id="keypad">
+  <div class="keypad-inner">
+    <button class="key-btn" data-key="1">1</button>
+    <button class="key-btn" data-key="2">2</button>
+    <button class="key-btn" data-key="3">3</button>
+    <button class="key-btn" data-key="4">4</button>
+    <button class="key-btn" data-key="5">5</button>
+    <button class="key-btn" data-key="6">6</button>
+    <button class="key-btn" data-key="7">7</button>
+    <button class="key-btn" data-key="8">8</button>
+    <button class="key-btn" data-key="9">9</button>
+    <button class="key-btn" data-key="0">0</button>
+    <button class="key-btn del" data-key="DEL">⌫</button>
+    <button class="key-btn next-f" data-key="NEXT">Sig. ➔</button>
+    <button class="key-btn go" data-key="CHECK" style="grid-column: span 3;">✅ COMPROBAR</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const state = {
+    topic: "resta_arbol",
+    hits: 0,
+    currentExercise: null,
+    selectedChoice: null,
+    exam: {
+      active: false,
+      index: 0,
+      total: 16,
+      score: 0,
+      questions: [],
+      log: []
+    }
+  };
+
+  const container = document.getElementById("appContainer");
+  const streakBadge = document.getElementById("streakBadge");
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function updateStreak(delta = 0) {
+    if (delta > 0) state.hits += delta;
+    streakBadge.textContent = `⭐ Aciertos: ${state.hits}`;
+  }
+
+  function focusFirstInput() {
+    const inputs = Array.from(container.querySelectorAll("input.num-input"));
+    inputs.forEach((inp, idx) => {
+      inp.readOnly = true;
+      inp.dataset.idx = idx;
+      inp.addEventListener("click", () => setActiveInput(inp));
+    });
+    if (inputs.length > 0) {
+      setActiveInput(inputs[0]);
+    }
+  }
+
+  function setActiveInput(inp) {
+    container.querySelectorAll("input.num-input").forEach(el => el.classList.remove("focused"));
+    if (inp) {
+      inp.classList.add("focused");
+      state.activeInput = inp;
+    }
+  }
+
+  function moveToNextInput() {
+    const inputs = Array.from(container.querySelectorAll("input.num-input"));
+    if (!inputs.length) return;
+    const curIdx = state.activeInput ? Number(state.activeInput.dataset.idx || 0) : -1;
+    const next = inputs[(curIdx + 1) % inputs.length];
+    setActiveInput(next);
+  }
+
+  function handleKeypad(key) {
+    if (key === "CHECK") {
+      checkCurrent();
+      return;
+    }
+    if (key === "NEXT") {
+      moveToNextInput();
+      return;
+    }
+    const inp = state.activeInput;
+    if (!inp) return;
+    inp.classList.remove("correct", "wrong");
+    if (key === "DEL") {
+      inp.value = inp.value.slice(0, -1);
+    } else if (/^\d$/.test(key)) {
+      if (inp.value.length < 6) {
+        inp.value += key;
+      }
+    }
+  }
+
+  document.querySelectorAll(".key-btn").forEach(btn => {
+    btn.addEventListener("click", () => handleKeypad(btn.dataset.key));
+  });
+
+  document.querySelectorAll(".topic-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.topic = btn.dataset.topic;
+      state.selectedChoice = null;
+      if (state.topic === "simulacro") {
+        startSimulacro();
+      } else {
+        renderTopic(state.topic);
+      }
+    });
+  });
+
+  function genRestaArbol() {
+    let a = randInt(140, 480);
+    let b = randInt(25, a - 35);
+    if (b > 220) b = randInt(25, 195);
+    const ans = a - b;
+    return { kind: "resta_arbol", a, b, ans };
+  }
+
+  function genSumaArbol() {
+    const a = randInt(115, 460);
+    const b = randInt(112, 420);
+    return { kind: "suma_arbol", a, b, ans: a + b };
+  }
+
+  function genMultElementos() {
+    const mode = randInt(1, 3);
+    const f1 = pick([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const f2 = pick([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const prod = f1 * f2;
+    return { kind: "mult_elementos", mode, f1, f2, prod };
+  }
+
+  function genTablas() {
+    const tabla = pick([2, 4, 5, 10]);
+    const por = randInt(1, 10);
+    return { kind: "tablas", tabla, por, ans: tabla * por };
+  }
+
+  function genConmutativa() {
+    const op = pick(["+", "×"]);
+    const a = op === "+" ? randInt(18, 95) : pick([2, 4, 5, 6, 7, 8, 9, 10]);
+    const b = op === "+" ? randInt(12, 85) : pick([2, 4, 5, 6, 7, 8, 9, 10]);
+    const total = op === "+" ? a + b : a * b;
+    return { kind: "conmutativa", op, a, b, total };
+  }
+
+  function genAproximacion() {
+    const target = pick(["decena", "centena"]);
+    let num, step, lower, upper, rounded;
+    if (target === "decena") {
+      num = randInt(24, 488);
+      if (num % 10 === 0) num += randInt(1, 8);
+      step = 10;
+      lower = Math.floor(num / 10) * 10;
+      upper = lower + 10;
+      rounded = (num % 10 >= 5) ? upper : lower;
+    } else {
+      num = randInt(115, 885);
+      if (num % 100 === 0) num += randInt(12, 75);
+      step = 100;
+      lower = Math.floor(num / 100) * 100;
+      upper = lower + 100;
+      rounded = (num % 100 >= 50) ? upper : lower;
+    }
+    return { kind: "aproximacion", target, num, step, lower, upper, rounded };
+  }
+
+  function genPerimetro() {
+    const shapeType = pick(["rectangulo", "cuadrado", "escalon"]);
+    if (shapeType === "cuadrado") {
+      const lado = randInt(3, 8);
+      return { kind: "perimetro", shapeType, lado, perimetro: lado * 4 };
+    } else if (shapeType === "rectangulo") {
+      const base = randInt(4, 9);
+      const altura = randInt(2, 6);
+      return { kind: "perimetro", shapeType, base, altura, perimetro: 2 * (base + altura) };
+    } else {
+      const w1 = randInt(3, 6);
+      const h1 = randInt(2, 4);
+      const w2 = randInt(2, 5);
+      const h2 = randInt(2, 4);
+      const totalW = w1 + w2;
+      const totalH = h1 + h2;
+      const perimetro = 2 * (totalW + totalH);
+      return { kind: "perimetro", shapeType, w1, h1, w2, h2, totalW, totalH, perimetro };
+    }
+  }
+
+  function genProblemas() {
+    const templates = [
+      () => {
+        const cajas = randInt(3, 8);
+        const porCaja = pick([2, 4, 5, 10]);
+        return {
+          op: "×",
+          text: `En clase de Mía han preparado ${cajas} cajas con ${porCaja} regletas en cada una. ¿Cuántas regletas hay en total?`,
+          ans: cajas * porCaja,
+          hint: "Hay grupos iguales → multiplicamos."
+        };
+      },
+      () => {
+        const tienen = randInt(120, 260);
+        const regalan = randInt(35, 95);
+        return {
+          op: "-",
+          text: `En la biblioteca hay ${tienen} cuentos y prestan ${regalan} para leer en casa. ¿Cuántos cuentos quedan?`,
+          ans: tienen - regalan,
+          hint: "Prestan / quitan una parte → restamos."
+        };
+      },
+      () => {
+        const manana = randInt(135, 250);
+        const tarde = randInt(80, 190);
+        return {
+          op: "+",
+          text: `Por la mañana han entrado ${manana} visitantes al museo y por la tarde ${tarde}. ¿Cuántos visitantes han ido en todo el día?`,
+          ans: manana + tarde,
+          hint: "Juntamos dos cantidades → sumamos."
+        };
+      },
+      () => {
+        const bolsas = randInt(4, 9);
+        const cromos = pick([2, 4, 5, 10]);
+        return {
+          op: "×",
+          text: `Mía compra ${bolsas} sobres de cromos y cada sobre trae ${cromos} cromos. ¿Cuántos cromos ha conseguido?`,
+          ans: bolsas * cromos,
+          hint: "Varios sobres iguales → multiplicamos."
+        };
+      },
+      () => {
+        const total = randInt(210, 390);
+        const gastado = randInt(45, 120);
+        return {
+          op: "-",
+          text: `Un cuaderno de actividades tiene ${total} páginas y Mía ya ha hecho ${gastado}. ¿Cuántas páginas le faltan por hacer?`,
+          ans: total - gastado,
+          hint: "Queremos saber cuánto falta → restamos."
+        };
+      }
+    ];
+    const t = pick(templates)();
+    return { kind: "problemas", ...t };
+  }
+
+  const generators = {
+    resta_arbol: genRestaArbol,
+    suma_arbol: genSumaArbol,
+    mult_elementos: genMultElementos,
+    tablas: genTablas,
+    conmutativa: genConmutativa,
+    aproximacion: genAproximacion,
+    perimetro: genPerimetro,
+    problemas: genProblemas
+  };
+
+  function renderExerciseHTML(ex, isExam = false) {
+    if (ex.kind === "resta_arbol") {
+      return `
+        <div class="tip-box"><strong>Resta en árbol:</strong> descompón el sustraendo (<strong>${ex.b}</strong>) en trozos fáciles para ir restando poco a poco hasta llegar al resultado final.</div>
+        <div class="tree-wrapper">
+          <div class="tree-top-expr"><span>${ex.a}</span><span>−</span><span>${ex.b}</span></div>
+          <div class="tree-branches">
+            <div class="branch-box">
+              <div class="branch-label">1ª rama</div>
+              <div class="branch-line">
+                <span>${ex.a} −</span>
+                <input class="num-input" data-ans="${ex.b}" placeholder="?">
+              </div>
+            </div>
+            <div class="branch-box">
+              <div class="branch-label">Paso intermedio (opcional)</div>
+              <div class="branch-line">
+                <span>Quedan:</span>
+                <input class="num-input" data-ans="${ex.ans}" placeholder="?">
+              </div>
+            </div>
+          </div>
+          <div class="tree-final">
+            <span>Resultado final: ${ex.a} − ${ex.b} =</span>
+            <input class="num-input wide" data-ans="${ex.ans}" data-main="1" placeholder="?">
+          </div>
+        </div>
+      `;
+    }
+
+    if (ex.kind === "suma_arbol") {
+      const bTens = Math.floor(ex.b / 10) * 10;
+      const bUnits = ex.b % 10;
+      const step1 = ex.a + bTens;
+      return `
+        <div class="tip-box"><strong>Suma en árbol:</strong> suma primero las decenas (<strong>+${bTens}</strong>) y luego las unidades (<strong>+${bUnits}</strong>).</div>
+        <div class="tree-wrapper">
+          <div class="tree-top-expr"><span>${ex.a}</span><span>+</span><span>${ex.b}</span></div>
+          <div class="tree-branches">
+            <div class="branch-box">
+              <div class="branch-label">Rama decenas (+${bTens})</div>
+              <div class="branch-line">
+                <span>${ex.a} + ${bTens} =</span>
+                <input class="num-input" data-ans="${step1}" placeholder="?">
+              </div>
+            </div>
+            <div class="branch-box">
+              <div class="branch-label">Rama unidades (+${bUnits})</div>
+              <div class="branch-line">
+                <span>${step1} + ${bUnits} =</span>
+                <input class="num-input" data-ans="${ex.ans}" placeholder="?">
+              </div>
+            </div>
+          </div>
+          <div class="tree-final">
+            <span>Total: ${ex.a} + ${ex.b} =</span>
+            <input class="num-input wide" data-ans="${ex.ans}" data-main="1" placeholder="?">
+          </div>
+        </div>
+      `;
+    }
+
+    if (ex.kind === "mult_elementos") {
+      if (ex.mode === 1) {
+        return `
+          <div class="tip-box">En <strong>${ex.f1} × ${ex.f2} = ${ex.prod}</strong>, los números que se multiplican son los <strong>factores</strong> y el resultado es el <strong>producto</strong>.</div>
+          <p style="font-size:1.05rem;font-weight:700;">Si un factor es <strong>${ex.f1}</strong> y el otro factor es <strong>${ex.f2}</strong>, ¿cuál es el <strong>producto</strong>?</p>
+          <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0;">
+            <span>Producto =</span>
+            <input class="num-input wide" data-ans="${ex.prod}" data-main="1" placeholder="?">
+          </div>
+        `;
+      } else if (ex.mode === 2) {
+        return `
+          <div class="tip-box"><strong>Relación entre factores y producto:</strong> si conoces el producto y un factor, puedes averiguar el otro factor pensando en las tablas.</div>
+          <p style="font-size:1.05rem;font-weight:700;">Completa el <strong>factor</strong> que falta:</p>
+          <div style="display:flex;align-items:center;gap:10px;justify-content:center;font-size:1.35rem;font-weight:800;margin:14px 0;">
+            <span>${ex.f1} ×</span>
+            <input class="num-input" data-ans="${ex.f2}" data-main="1" placeholder="?">
+            <span>= ${ex.prod}</span>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="tip-box">Multiplicar es sumar varias veces el mismo número (el factor).</div>
+          <p style="font-size:1.05rem;font-weight:700;">¿A qué multiplicación equivale sumar <strong>${ex.f1}</strong> veces el número <strong>${ex.f2}</strong>? Escribe el resultado (producto):</p>
+          <div style="font-size:1rem;color:#475569;text-align:center;margin:8px 0;">
+            ${Array(ex.f1).fill(ex.f2).join(" + ")} = ?
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0;">
+            <span>${ex.f1} × ${ex.f2} =</span>
+            <input class="num-input wide" data-ans="${ex.prod}" data-main="1" placeholder="?">
+          </div>
+        `;
+      }
+    }
+
+    if (ex.kind === "tablas") {
+      return `
+        <div class="tip-box"><strong>Tablas del 2, 4, 5 y 10:</strong> la del 2 es el doble, la del 4 es el doble del doble, la del 5 acaba en 0 o 5, y la del 10 añade un cero.</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.6rem;font-weight:900;margin:18px 0;">
+          <span>${ex.tabla} × ${ex.por} =</span>
+          <input class="num-input wide" data-ans="${ex.ans}" data-main="1" placeholder="?">
+        </div>
+      `;
+    }
+
+    if (ex.kind === "conmutativa") {
+      return `
+        <div class="tip-box"><strong>Propiedad conmutativa:</strong> aunque cambiemos el orden de los números (${ex.op === "+" ? "sumandos" : "factores"}), el resultado no cambia.</div>
+        <p style="font-size:1.05rem;font-weight:700;text-align:center;">Completa la igualdad aplicando la propiedad conmutativa:</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:1.3rem;font-weight:800;margin:14px 0;">
+          <span>${ex.a} ${ex.op} ${ex.b} =</span>
+          <input class="num-input" data-ans="${ex.b}" placeholder="?">
+          <span>${ex.op}</span>
+          <input class="num-input" data-ans="${ex.a}" placeholder="?">
+          <span>=</span>
+          <input class="num-input" data-ans="${ex.total}" data-main="1" placeholder="?">
+        </div>
+      `;
+    }
+
+    if (ex.kind === "aproximacion") {
+      const mid = ex.lower + ex.step / 2;
+      return `
+        <div class="tip-box"><strong>Aproximación y redondeo:</strong> mira entre qué dos ${ex.target === "decena" ? "decenas" : "centenas"} está el número y cuál tiene más cerca (a partir de <strong>${mid}</strong> sube a <strong>${ex.upper}</strong>).</div>
+        <p style="font-size:1.1rem;font-weight:800;text-align:center;">Redondea <strong>${ex.num}</strong> a la <strong>${ex.target}</strong> más cercana:</p>
+        <div class="perim-box">
+          <div style="width:100%;max-width:420px;display:flex;justify-content:space-between;font-weight:800;font-size:0.95rem;color:#475569;">
+            <span>${ex.lower}</span>
+            <span style="color:var(--primary);font-size:1.15rem;">📍 ${ex.num}</span>
+            <span>${ex.upper}</span>
+          </div>
+          <div style="width:100%;max-width:420px;height:8px;background:#cbd5e1;border-radius:999px;margin:10px 0;position:relative;">
+            <div style="position:absolute;left:50%;top:-4px;width:2px;height:16px;background:#64748b;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            <span>Redondeado =</span>
+            <input class="num-input wide" data-ans="${ex.rounded}" data-main="1" placeholder="?">
+          </div>
+        </div>
+      `;
+    }
+
+    if (ex.kind === "perimetro") {
+      let svg = "";
+      let desc = "";
+      if (ex.shapeType === "cuadrado") {
+        desc = `Cuadrado formado por regletas de <strong>${ex.lado}</strong> unidades de lado.`;
+        svg = `<svg width="170" height="170" viewBox="0 0 170 170">
+          <rect x="35" y="35" width="100" height="100" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" rx="4"/>
+          <text x="85" y="25" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.lado}</text>
+          <text x="85" y="154" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.lado}</text>
+          <text x="18" y="90" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.lado}</text>
+          <text x="152" y="90" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.lado}</text>
+        </svg>`;
+      } else if (ex.shapeType === "rectangulo") {
+        desc = `Rectángulo con base de <strong>${ex.base}</strong> y altura de <strong>${ex.altura}</strong>.`;
+        svg = `<svg width="210" height="150" viewBox="0 0 210 150">
+          <rect x="35" y="32" width="140" height="86" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" rx="4"/>
+          <text x="105" y="22" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.base}</text>
+          <text x="105" y="136" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.base}</text>
+          <text x="18" y="80" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.altura}</text>
+          <text x="192" y="80" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.altura}</text>
+        </svg>`;
+      } else {
+        desc = `Figura con regletas en escalón. Suma todos los lados exteriores.`;
+        svg = `<svg width="220" height="175" viewBox="0 0 220 175">
+          <polygon points="30,30 120,30 120,85 185,85 185,145 30,145" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text x="75" y="22" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.w1}</text>
+          <text x="152" y="77" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.w2}</text>
+          <text x="202" y="118" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.h2}</text>
+          <text x="107" y="163" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.totalW}</text>
+          <text x="15" y="90" text-anchor="middle" font-weight="bold" fill="#1e293b">${ex.totalH}</text>
+        </svg>`;
+      }
+      return `
+        <div class="tip-box"><strong>Perímetro:</strong> es la suma de todos los lados que rodean la figura.</div>
+        <p style="font-weight:700;text-align:center;">${desc}</p>
+        <div class="perim-box">
+          ${svg}
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:1.15rem;font-weight:800;">
+            <span>Perímetro =</span>
+            <input class="num-input wide" data-ans="${ex.perimetro}" data-main="1" placeholder="?">
+          </div>
+        </div>
+      `;
+    }
+
+    if (ex.kind === "problemas") {
+      return `
+        <div class="tip-box"><strong>Resolución de problemas:</strong> 1º elige qué operación toca (<strong>+</strong>, <strong>−</strong> o <strong>×</strong>) y 2º calcula el resultado.</div>
+        <p style="font-size:1.05rem;font-weight:700;">${ex.text}</p>
+        <div class="choice-grid" id="opChoices">
+          <button type="button" class="choice-btn" data-op="+">➕ Sumar (+)</button>
+          <button type="button" class="choice-btn" data-op="-">➖ Restar (−)</button>
+          <button type="button" class="choice-btn" data-op="×">✖️ Multiplicar (×)</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-size:1.2rem;font-weight:800;">
+          <span>Solución:</span>
+          <input class="num-input wide" data-ans="${ex.ans}" data-main="1" placeholder="?">
+        </div>
+      `;
+    }
+    return "";
+  }
+
+  function bindChoiceButtons() {
+    const btns = container.querySelectorAll("#opChoices .choice-btn");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedChoice = btn.dataset.op;
+      });
+    });
+  }
+
+  function renderTopic(topicKey) {
+    state.exam.active = false;
+    state.selectedChoice = null;
+    const ex = generators[topicKey]();
+    state.currentExercise = ex;
+
+    const titles = {
+      resta_arbol: "Resta en árbol",
+      suma_arbol: "Suma en árbol",
+      mult_elementos: "Multiplicación: factores y producto",
+      tablas: "Tablas de multiplicar (2, 4, 5 y 10)",
+      conmutativa: "Propiedad conmutativa",
+      aproximacion: "Aproximación y redondeo",
+      perimetro: "Cuadrados con regletas: perímetro",
+      problemas: "Resolución de problemas"
+    };
+
+    const chuletaTablas = topicKey === "tablas" ? `
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom:10px;">Chuleta rápida: Tablas del 2, 4, 5 y 10</h3>
+        <div class="tables-grid">
+          <div class="table-card"><h4>Tabla del 2</h4>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div>2 × ${n} = ${2*n}</div>`).join("")}</div>
+          <div class="table-card"><h4>Tabla del 4</h4>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div>4 × ${n} = ${4*n}</div>`).join("")}</div>
+          <div class="table-card"><h4>Tabla del 5</h4>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div>5 × ${n} = ${5*n}</div>`).join("")}</div>
+          <div class="table-card"><h4>Tabla del 10</h4>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div>10 × ${n} = ${10*n}</div>`).join("")}</div>
+        </div>
+      </div>
+    ` : "";
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">${titles[topicKey]}</h2>
+          <span class="pill">Práctica libre</span>
+        </div>
+        ${renderExerciseHTML(ex)}
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" id="btnCheck">✅ Comprobar</button>
+          <button type="button" class="action-btn btn-help" id="btnHelp">💡 Pista</button>
+          <button type="button" class="action-btn btn-next" id="btnNext">Siguiente ➔</button>
+        </div>
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+      ${chuletaTablas}
+    `;
+
+    bindChoiceButtons();
+    focusFirstInput();
+
+    document.getElementById("btnCheck").addEventListener("click", checkCurrent);
+    document.getElementById("btnNext").addEventListener("click", () => renderTopic(topicKey));
+    document.getElementById("btnHelp").addEventListener("click", showHint);
+  }
+
+  function showHint() {
+    const ex = state.currentExercise;
+    const fb = document.getElementById("feedbackBox");
+    if (!ex || !fb) return;
+    let msg = "";
+    if (ex.kind === "resta_arbol") msg = `Pista: ${ex.a} menos ${ex.b} da ${ex.ans}. Puedes restar primero ${Math.floor(ex.b/10)*10} y luego ${ex.b%10}.`;
+    else if (ex.kind === "suma_arbol") msg = `Pista: empieza en ${ex.a}, suma ${Math.floor(ex.b/10)*10} y después suma ${ex.b%10}.`;
+    else if (ex.kind === "mult_elementos") msg = `Pista: ${ex.f1} × ${ex.f2} = ${ex.prod}.`;
+    else if (ex.kind === "tablas") msg = `Pista: piensa en la tabla del ${ex.tabla} (${ex.tabla} × ${ex.por}).`;
+    else if (ex.kind === "conmutativa") msg = `Pista: cambia el orden de ${ex.a} y ${ex.b}. El total es ${ex.total}.`;
+    else if (ex.kind === "aproximacion") msg = `Pista: está entre ${ex.lower} y ${ex.upper}. El resultado es ${ex.rounded}.`;
+    else if (ex.kind === "perimetro") msg = `Pista: suma todos los lados de la figura.`;
+    else if (ex.kind === "problemas") msg = ex.hint;
+    fb.className = "feedback show info";
+    fb.textContent = msg;
+  }
+
+  function validateInputsAndChoice(ex) {
+    let allOk = true;
+    const inputs = Array.from(container.querySelectorAll("input.num-input"));
+    inputs.forEach(inp => {
+      const expected = inp.dataset.ans;
+      const val = inp.value.trim();
+      if (val === expected) {
+        inp.classList.remove("wrong");
+        inp.classList.add("correct");
+      } else {
+        inp.classList.remove("correct");
+        inp.classList.add("wrong");
+        allOk = false;
+      }
+    });
+
+    if (ex.kind === "problemas") {
+      const opBtns = container.querySelectorAll("#opChoices .choice-btn");
+      opBtns.forEach(b => {
+        b.classList.remove("correct", "wrong");
+        if (b.dataset.op === ex.op) b.classList.add("correct");
+        else if (b.dataset.op === state.selectedChoice) b.classList.add("wrong");
+      });
+      if (state.selectedChoice !== ex.op) {
+        allOk = false;
+      }
+    }
+    return allOk;
+  }
+
+  function checkCurrent() {
+    const ex = state.currentExercise;
+    const fb = document.getElementById("feedbackBox");
+    if (!ex || !fb) return;
+
+    const ok = validateInputsAndChoice(ex);
+
+    if (state.exam.active) {
+      if (ok) state.exam.score += 1;
+      state.exam.log.push({ ex, ok });
+      state.exam.index += 1;
+      if (state.exam.index < state.exam.total) {
+        renderExamQuestion();
+      } else {
+        renderExamSummary();
+      }
+      return;
+    }
+
+    if (ok) {
+      updateStreak(1);
+      fb.className = "feedback show ok";
+      fb.textContent = "¡Muy bien, Mía! ¡Lo has clavado! 🎉";
+    } else {
+      fb.className = "feedback show err";
+      fb.textContent = "Casi lo tienes. Revisa las casillas en rojo y vuelve a intentarlo.";
+    }
+  }
+
+  function startSimulacro() {
+    const keys = ["resta_arbol", "suma_arbol", "mult_elementos", "tablas", "conmutativa", "aproximacion", "perimetro", "problemas"];
+    const pool = shuffle([...keys, ...keys]);
+    state.exam = {
+      active: true,
+      index: 0,
+      total: 16,
+      score: 0,
+      questions: pool.map(k => generators[k]()),
+      log: []
+    };
+    renderExamQuestion();
+  }
+
+  function renderExamQuestion() {
+    state.selectedChoice = null;
+    const ex = state.exam.questions[state.exam.index];
+    state.currentExercise = ex;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="exam-progress">
+          <span>Pregunta ${state.exam.index + 1} de ${state.exam.total}</span>
+          <span>Aciertos: ${state.exam.score}</span>
+        </div>
+        ${renderExerciseHTML(ex, true)}
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" id="btnExamSubmit">Responder y continuar ➔</button>
+        </div>
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+    `;
+
+    bindChoiceButtons();
+    focusFirstInput();
+    document.getElementById("btnExamSubmit").addEventListener("click", checkCurrent);
+  }
+
+  function renderExamSummary() {
+    state.exam.active = false;
+    const nota = ((state.exam.score / state.exam.total) * 10).toFixed(1);
+    updateStreak(state.exam.score);
+
+    const errorsHtml = state.exam.log
+      .filter(item => !item.ok)
+      .map(item => {
+        const mainInput = container.querySelector(`input[data-main="1"]`);
+        const sol = item.ex.ans ?? item.ex.prod ?? item.ex.total ?? item.ex.rounded ?? item.ex.perimetro ?? "";
+        return `<li style="margin-bottom:6px;"><strong>${item.ex.kind.replace("_", " ")}</strong> → solución correcta: <strong>${sol}</strong></li>`;
+      }).join("");
+
+    container.innerHTML = `
+      <div class="card">
+        <h2 class="section-title" style="text-align:center;">🏆 Resultado del Simulacro</h2>
+        <div class="score-big">${nota} / 10</div>
+        <p style="text-align:center;font-weight:700;color:#334155;">
+          Has acertado ${state.exam.score} de ${state.exam.total} preguntas.
+        </p>
+        ${errorsHtml ? `
+          <div class="tip-box" style="border-left-color:var(--err);background:#fef2f2;">
+            <strong>Para repasar antes del 11 de diciembre:</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">${errorsHtml}</ul>
+          </div>
+        ` : `<div class="feedback show ok">¡Pleno absoluto! Estás súper preparada para el examen. 🌟</div>`}
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" id="btnRetryExam">Hacer otro simulacro 🔄</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btnRetryExam").addEventListener("click", startSimulacro);
+  }
+
+  renderTopic(state.topic);
+})();
+</script>
+</body>
+</html>
